@@ -1,8 +1,8 @@
 import PEqualNP.Defs
 
 
+namespace PEqualNP.Outside.L_meta_71767
 /- Generic checker adapted from the OpenGoat accepted proof L_meta_72179. Truth-vector encoding for table 20495653 regenerated here. -/
-namespace PEqualNP.Outside.L_meta_71767_alt
 variable {R : ℕ → ℕ}
 def op (d : Bool) (a b : ℕ) : ℕ := bif d then a ||| b else a &&& b
 lemma op_comm (d : Bool) (a b : ℕ) : op d a b = op d b a := by
@@ -2720,7 +2720,7 @@ lemma fs_mem {xs : List X} {a : X} (ha : a ∈ xs) (h : a.w.r ≠ 0) : a ∈ fs 
 lemma pairs_any {h : X → X → Bool} {xs : List X} (hp : pairs h xs = false) {a c : X} (ha : a ∈ xs) (hc : c ∈ xs) (hne : a ≠ c) :
     h a c = false ∨ h c a = false := by
   have hpw := pairs_false hp
-  have : Std.Symm (fun a c : L_meta_71767_alt.X => h a c = false ∨ h c a = false) := ⟨fun a b h => h.symm⟩
+  have : Std.Symm (fun a c : L_meta_71767.X => h a c = false ∨ h c a = false) := ⟨fun a b h => h.symm⟩
   exact (hpw.imp (S := fun a c => h a c = false ∨ h c a = false) fun h => Or.inl h).forall ha hc hne
 lemma pairsN_false {h : X → X → Bool} {xs : List X} (hp : pairsN h xs = false) {a c : X} (ha : a ∈ xs) (hc : c ∈ xs) (hne : a ≠ c)
     (hr : a.w.r = 0 ∨ c.w.r = 0) : h a c = false ∨ h c a = false := by
@@ -2775,7 +2775,7 @@ section sound
 variable {P : List ℕ} {l m g T : ℕ} (X : Ctx P l m g T)
 include X
 lemma node_bi {f : ℕ → List W → Bool} {d : Bool} {e n z t k k' : ℕ} {v : List W} {S S' : Finset ℕ} {x y : ℕ} {d' : Bool}
-    {go : (L_meta_71767_alt.X → L_meta_71767_alt.X → Bool) → List L_meta_71767_alt.X → Bool}
+    {go : (L_meta_71767.X → L_meta_71767.X → Bool) → List L_meta_71767.X → Bool}
     (hs : StOk P T l (k + 1) z v S) (hm : Min R m T (k' + 1) t S) (hk : k' ≤ k) (hd : d = pos' t) (hn : n = v.length)
     (hSe : S'.card ≤ e) (hb : Bi R d' x y S S') (hl : Live R m T k' t S')
     (hgo : ∀ h xs, go h xs = false → ∀ a c : W, a ∈ v → c ∈ v → a.s = x → c.s = y → xs = v.map (mkx d l (wst d l v)) →
@@ -2790,7 +2790,7 @@ lemma node_bi {f : ℕ → List W → Bool} {d : Bool} {e n z t k k' : ℕ} {v :
   · obtain ⟨z', r, h1, h2, h3⟩ := gate_sound_core X hs hm hk hd hn hSe hb.symm hl hc ha (pair_false h d')
     exact ⟨z', r, h1, h2, fun w hw => (h3 w hw).imp (fun e => ⟨by rw [e, opW_s, op_comm], by rw [e, opW_r]⟩) id⟩
 lemma nodeO_bi {lb : ℕ} {f : ℕ → ℕ → List W → Bool} {d : Bool} {e n z t k k' : ℕ} {v : List W} {S S' : Finset ℕ} {x y : ℕ} {d' : Bool}
-    {go : (L_meta_71767_alt.X → L_meta_71767_alt.X → Bool) → List L_meta_71767_alt.X → Bool}
+    {go : (L_meta_71767.X → L_meta_71767.X → Bool) → List L_meta_71767.X → Bool}
     (hs : StOk P T l (k + 1) z v S) (hm : Min R m T (k' + 1) t S) (hk : k' ≤ k) (hd : d = pos' t) (hn : n = v.length)
     (hSe : S'.card ≤ e) (hb : Bi R d' x y S S') (hl : Live R m T k' t S')
     (hlb : ∀ a c : W, a ∈ v → c ∈ v → a.s = x → c.s = y → lb ≤ gkey a.r c.r d')
@@ -2834,7 +2834,7 @@ lemma mv_sound (hR : RR R) {F : ℕ → ℕ → ℕ → List W → Bool}
       subst hxs
       refine pairsN_false hp (List.mem_map_of_mem ha) (List.mem_map_of_mem hc) ?_ ?_
       · intro e
-        have : a.s = c.s := congrArg L_meta_71767_alt.X.s e
+        have : a.s = c.s := congrArg L_meta_71767.X.s e
         exact hb.1 (by rw [← hax, ← hcy, this])
       · by_contra hc'
         push Not at hc'
@@ -3087,7 +3087,7 @@ lemma one_sound (hR : RR R) (hRle : ∀ x, R x ≤ 10) (hRinj : ∀ x y, R x ≠
     {k' : ℕ} (hk : k' ≤ k) (hl : LiveL R lb m T k' t S) (hmW : ∀ q < k', ¬ Sol Z0 m T q (C m ({x | R x ≠ 0} ∪ (S : Set ℕ))))
     (hy : y = 0 ∨ (y = 1 ∧ v.length + t = k ∧ NK Z0 m T k' t S))
     (h2 : mv (look l m g K) l m g k t z v y = false)
-    (h1 : ∀ a ∈ v, ∀ c ∈ v, a.s ≠ c.s → a.r ≠ 0 → c.r ≠ 0 → ∃ go : (L_meta_71767_alt.X → L_meta_71767_alt.X → Bool) → List L_meta_71767_alt.X → Bool,
+    (h1 : ∀ a ∈ v, ∀ c ∈ v, a.s ≠ c.s → a.r ≠ 0 → c.r ≠ 0 → ∃ go : (L_meta_71767.X → L_meta_71767.X → Bool) → List L_meta_71767.X → Bool,
       nodeO lb (f (k - 1) t) (pos' t) l m g (k - t - y) v.length z v go = false ∧
       ∀ h, go h (v.map (mkx (pos' t) l (wst (pos' t) l v))) = false →
         h (mkx (pos' t) l (wst (pos' t) l v) a) (mkx (pos' t) l (wst (pos' t) l v) c) = false ∨
@@ -3169,7 +3169,7 @@ theorem look1_sound (hR : RR R) (hRle : ∀ x, R x ≤ 10) (hRinj : ∀ x y, R x
       beta_reduce at hy
       obtain ⟨hy1, hy2⟩ := or_false' X hy
       refine one_sound X hR hRle hRinj ih hs hcod hlen hk hl hmW hyk hy2 fun a ha c hc hne har hcr => ⟨pairsS, hy1, fun h hp => ?_⟩
-      exact pairs_any hp (fs_mem (List.mem_map_of_mem ha) har) (fs_mem (List.mem_map_of_mem hc) hcr) (fun e => hne (congrArg L_meta_71767_alt.X.s e))
+      exact pairs_any hp (fs_mem (List.mem_map_of_mem ha) har) (fs_mem (List.mem_map_of_mem hc) hcr) (fun e => hne (congrArg L_meta_71767.X.s e))
 end sound
 def rawP : List ℕ := [0x1fff7ffdfff003801c00e007003801c00e007003801c00e0070038003000c003000c003000c003000c003000c003000c000000000000000000000000000000000003ffdffe, 0x7ffdfff7ffc000000000001c00e007003801c00e007003801c00e007003801c000c003000c003000c003000c003000c003000c003000000000000000000000000000000fff7ff8000000, 0x1fff00000000000000000000002001000800400200100080040020010008004002000f003c00f003c00f003c00f003c00f003c00f003c00000000000000000fff7ffbffdffe0000000000000, 0x7ffdfff7ffc0000000000000000000000001c00e007003801c00e007003801c00e007003801c003000c003000c003000c003000c003000c003000c000000000003ffdffe00000000000000000000000000, 0x7ffdfff000000000000000000000000000000000006003001800c006003001800c006003001800c006001c007001c007001c007001c007001c007001c007001ffefff7ff800000000000000000000000000000000, 0x5151454515145451514545151454515145451514540000007ff8001ffe0000000001ffe0007ff8001ffe, 0x7ffc00000000007ffc0000001fff0448224112089044822411208904482241120890448820208082020808202080820208082020808202080000fff00000000000000003ffc0000000000000000, 0x1fff0001fff00000000001fff000000000000002881440a205102881440a205102881440a20510288004201080420108042010804201080420108042010800000000000000000007ff80000000000003ffc000, 0x7ffc0007ffc0000000000000000000000007ffc0005012809404a025012809404a025012809404a0250100880220088022008802200880220088022008802200000000000000000fff0000000000fff0000000000, 0x1fff7ffc0000001fff000000003201900c806403201900c806403201900c80640321200480120048012004801200480120048012004801ffe0000003ffc00000000000000000000000000000]
 def xw (e : ℕ × ℕ) : ℕ := rawP.getD e.1 0 ||| rawP.getD e.2 0
@@ -3597,10 +3597,10 @@ lemma topC_sound (hR : RR R) (hRle : ∀ x, R x ≤ 10) (hRinj : ∀ x y, R x �
     rw [← hb_mod] at hpb
     refine ⟨_, (or_false' X (un2 p hpM)).1, fun h hp => ?_⟩
     have hpw := pairsC_false hp
-    have : Std.Symm (fun a b : L_meta_71767_alt.X => hb p.1 (a.s + b.s) = true → (h a b = false ∨ h b a = false)) :=
+    have : Std.Symm (fun a b : L_meta_71767.X => hb p.1 (a.s + b.s) = true → (h a b = false ∨ h b a = false)) :=
       ⟨fun a b h e => (h (by rw [Nat.add_comm]; exact e)).symm⟩
     exact (hpw.imp (S := fun a b => hb p.1 (a.s + b.s) = true → (h a b = false ∨ h b a = false)) fun h e => Or.inl (h e)).forall
-      (fs_mem (List.mem_map_of_mem ha) har) (fs_mem (List.mem_map_of_mem hc) hcr) (fun e => hne (congrArg L_meta_71767_alt.X.s e)) hpb
+      (fs_mem (List.mem_map_of_mem ha) har) (fs_mem (List.mem_map_of_mem hc) hcr) (fun e => hne (congrArg L_meta_71767.X.s e)) hpb
 end sound
 def WZ (E : List (ℕ × ℕ)) (Z : ℕ) : Set ℕ := {x | ∃ w ∈ rawL E, x = w &&& mz Z}
 def Imp (E : List (ℕ × ℕ)) (Z L : ℕ) : Prop := ∀ q < L, ¬ Sol Z0 (mz Z) (tz Z) q (C (mz Z) (WZ E Z))
@@ -4068,8 +4068,8 @@ lemma components {Q : List (ℕ × ℕ)} {Z K t H ph n : ℕ} (hn : 0 < n)
     contradiction
 
 
-end PEqualNP.Outside.L_meta_71767_alt
-namespace PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
+namespace PEqualNP.Outside.L_meta_71767
 
 def cQ235 : List (ℕ × ℕ) := []
 set_option maxRecDepth 100000 in
@@ -4225,8 +4225,8 @@ lemma lowerAt777 : Imp [] 777 3 := by
   apply imp_okE (e := (777, 3)) (Q := cQ777) (Or.inl rfl) (by decide +kernel)
   simp [cQ777]
 
-end PEqualNP.Outside.L_meta_71767_alt
-namespace PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
+namespace PEqualNP.Outside.L_meta_71767
 
 def cQ107 : List (ℕ × ℕ) := []
 set_option maxRecDepth 100000 in
@@ -4494,8 +4494,8 @@ lemma lowerAt26 : Imp [] 26 4 := by
   apply imp_okE (e := (26, 4)) (Q := cQ26) (Or.inl rfl) (by decide +kernel)
   simp [cQ26]
 
-end PEqualNP.Outside.L_meta_71767_alt
-namespace PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
+namespace PEqualNP.Outside.L_meta_71767
 
 def cQ43 : List (ℕ × ℕ) := []
 set_option maxRecDepth 100000 in
@@ -4763,8 +4763,8 @@ lemma lowerAt776 : Imp [] 776 5 := by
   apply imp_okE (e := (776, 5)) (Q := cQ776) (Or.inl rfl) (by decide +kernel)
   simp [cQ776]
 
-end PEqualNP.Outside.L_meta_71767_alt
-namespace PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
+namespace PEqualNP.Outside.L_meta_71767
 
 def cQ105 : List (ℕ × ℕ) := [(107, 4), (233, 4), (235, 3), (237, 3), (363, 3)]
 set_option maxRecDepth 100000 in
@@ -5124,8 +5124,8 @@ lemma lowerAt552 : Imp [] 552 6 := by
   · exact lowerAt685
   · exact lowerAt814
 
-end PEqualNP.Outside.L_meta_71767_alt
-namespace PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
+namespace PEqualNP.Outside.L_meta_71767
 
 def cQ41 : List (ℕ × ℕ) := [(105, 6), (169, 6), (43, 5), (297, 5), (107, 4), (171, 4), (173, 4), (233, 4)]
 set_option maxRecDepth 100000 in
@@ -5569,8 +5569,8 @@ lemma lowerAt520 : Imp [] 520 7 := by
   · exact lowerAt648
   · exact lowerAt776
 
-end PEqualNP.Outside.L_meta_71767_alt
-namespace PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
+namespace PEqualNP.Outside.L_meta_71767
 
 def cQ161 : List (ℕ × ℕ) := [(163, 6), (165, 6), (169, 6), (177, 6), (225, 5), (171, 4), (173, 4), (179, 4), (227, 4), (229, 4), (233, 4), (241, 4), (419, 4), (681, 4), (235, 3), (237, 3)]
 set_option maxRecDepth 100000 in
@@ -5947,8 +5947,8 @@ lemma lowerAt264 : Imp [] 264 8 := by
   · exact lowerAt362
   · exact lowerAt782
 
-end PEqualNP.Outside.L_meta_71767_alt
-namespace PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
+namespace PEqualNP.Outside.L_meta_71767
 
 def cQ33 : List (ℕ × ℕ) := [(161, 8), (41, 7), (97, 7), (289, 7), (105, 6), (113, 6), (163, 6), (165, 6), (169, 6), (177, 6), (291, 6), (43, 5), (225, 5), (297, 5), (293, 4), (107, 4)]
 set_option maxRecDepth 100000 in
@@ -6150,8 +6150,8 @@ lemma lowerAt64 : Imp [] 64 9 := by
   · exact lowerAt76
   · exact lowerAt84
 
-end PEqualNP.Outside.L_meta_71767_alt
-namespace PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
+namespace PEqualNP.Outside.L_meta_71767
 
 def cQ1 : List (ℕ × ℕ) := [(33, 9), (129, 9), (9, 8), (65, 8), (257, 8), (161, 8), (41, 7), (73, 7), (81, 7), (97, 7), (131, 7), (133, 7), (137, 7), (145, 7), (259, 7), (289, 7), (193, 6), (265, 6), (105, 6), (113, 6), (163, 6), (165, 6), (169, 6), (177, 6)]
 set_option maxRecDepth 100000 in
@@ -6252,14 +6252,14 @@ lemma lowerAt8 : Imp [] 8 10 := by
   · exact lowerAt265
   · exact lowerAt524
 
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 def q_0 : List (ℕ × ℕ) := [(32, 11), (1, 10), (2, 10), (8, 10), (4, 9), (16, 9), (64, 9), (33, 9), (34, 9), (40, 9), (129, 9), (258, 9), (9, 8), (10, 8), (36, 8), (48, 8), (65, 8), (66, 8), (72, 8), (80, 8), (96, 8), (130, 8), (136, 8), (257, 8)]
 def q_32 : List (ℕ × ℕ) := [(33, 9), (34, 9), (40, 9), (36, 8), (48, 8), (96, 8), (161, 8), (290, 8), (41, 7), (42, 7), (97, 7), (98, 7), (104, 7), (112, 7), (162, 7), (168, 7), (289, 7), (296, 7), (44, 6), (56, 6), (100, 6), (552, 6), (105, 6), (106, 6)]
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_32_0_0 : chk [] q_32 32 10 0 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -6272,9 +6272,9 @@ lemma grade_32_0 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, ch
   simp only [m_32_0, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_32_0_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_32_1_0_0 : component q_32 32 10 1 0x10 0 17 0 = false := by decide +kernel
@@ -7678,9 +7678,9 @@ lemma grade_32_1 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, ch
   · exact b_32_1_27
   · exact b_32_1_28
   · exact b_32_1_29
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_32_2_0_0 : component q_32 32 10 2 0x10 0 5 0 = false := by decide +kernel
@@ -7857,9 +7857,9 @@ lemma grade_32_2 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, ch
   · exact b_32_2_16
   · exact b_32_2_17
   · exact b_32_2_18
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_32_3_0 : chk [] q_32 32 10 3 0xfffffffffffff 0 = false := by decide +kernel
@@ -7892,9 +7892,9 @@ lemma grade_32_3 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, ch
   · exact b_32_3_3
   · exact b_32_3_4
   · exact b_32_3_5
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_32_4_0 : chk [] q_32 32 10 4 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -7907,9 +7907,9 @@ lemma grade_32_4 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, ch
   simp only [m_32_4, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_32_4_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_32_5_0 : chk [] q_32 32 10 5 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -7922,9 +7922,9 @@ lemma grade_32_5 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, ch
   simp only [m_32_5, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_32_5_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_32_6_0 : chk [] q_32 32 10 6 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -7937,9 +7937,9 @@ lemma grade_32_6 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, ch
   simp only [m_32_6, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_32_6_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_32_7_0 : chk [] q_32 32 10 7 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -7952,9 +7952,9 @@ lemma grade_32_7 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, ch
   simp only [m_32_7, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_32_7_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_32_8_0 : chk [] q_32 32 10 8 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -7967,9 +7967,9 @@ lemma grade_32_8 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, ch
   simp only [m_32_8, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_32_8_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_32_9_0 : chk [] q_32 32 10 9 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -7982,9 +7982,9 @@ lemma grade_32_9 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, ch
   simp only [m_32_9, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_32_9_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_32_10_0 : chk [] q_32 32 10 10 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -7997,9 +7997,9 @@ lemma grade_32_10 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, c
   simp only [m_32_10, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_32_10_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_0_0_0 : chk [] q_0 0 11 0 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -8012,9 +8012,9 @@ lemma grade_0_0 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk
   simp only [m_0_0, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_0_0_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_0_1_0 : chk [] q_0 0 11 1 0xf 0 = false := by decide +kernel
@@ -8560,9 +8560,9 @@ lemma grade_0_1 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk
   · exact b_0_1_20
   · exact b_0_1_21
   · exact b_0_1_22
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_0_2_0 : chk [] q_0 0 11 2 0x3fff 0 = false := by decide +kernel
@@ -8611,9 +8611,9 @@ lemma grade_0_2 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk
   · exact b_0_2_7
   · exact b_0_2_8
   · exact b_0_2_9
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_0_3_0 : chk [] q_0 0 11 3 0x3ffffffffffffffffffffff 0 = false := by decide +kernel
@@ -8634,9 +8634,9 @@ lemma grade_0_3 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk
   · exact b_0_3_0
   · exact b_0_3_1
   · exact b_0_3_2
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_0_4_0 : chk [] q_0 0 11 4 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -8649,9 +8649,9 @@ lemma grade_0_4 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk
   simp only [m_0_4, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_0_4_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_0_5_0 : chk [] q_0 0 11 5 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -8664,9 +8664,9 @@ lemma grade_0_5 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk
   simp only [m_0_5, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_0_5_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_0_6_0 : chk [] q_0 0 11 6 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -8679,9 +8679,9 @@ lemma grade_0_6 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk
   simp only [m_0_6, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_0_6_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_0_7_0 : chk [] q_0 0 11 7 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -8694,9 +8694,9 @@ lemma grade_0_7 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk
   simp only [m_0_7, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_0_7_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_0_8_0 : chk [] q_0 0 11 8 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -8709,9 +8709,9 @@ lemma grade_0_8 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk
   simp only [m_0_8, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_0_8_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_0_9_0 : chk [] q_0 0 11 9 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -8724,9 +8724,9 @@ lemma grade_0_9 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk
   simp only [m_0_9, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_0_9_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_0_10_0 : chk [] q_0 0 11 10 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -8739,9 +8739,9 @@ lemma grade_0_10 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, ch
   simp only [m_0_10, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_0_10_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 lemma b_0_11_0 : chk [] q_0 0 11 11 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff 1 = false := by decide +kernel
@@ -8754,9 +8754,9 @@ lemma grade_0_11 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, ch
   simp only [m_0_11, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl
   · exact b_0_11_0
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 
-namespace PEqualNP.Outside.L_meta_71767_alt
+namespace PEqualNP.Outside.L_meta_71767
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 set_option maxRecDepth 100000 in
@@ -8805,8 +8805,8 @@ lemma lowerAt32 : Imp [] 32 11 := by
   · exact grade_32_8
   · exact grade_32_9
   · exact grade_32_10
-end PEqualNP.Outside.L_meta_71767_alt
-namespace PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
+namespace PEqualNP.Outside.L_meta_71767
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -8861,7 +8861,7 @@ set_option maxHeartbeats 0 in
 theorem main_lower : ¬ (∃ C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.FanInTwo C ∧ PEqualNP.MetaComplexity.NestedCover.ReadsBack 10 C ∧ C.size ≤ 11 ∧ PEqualNP.Represents.Represents (fun (i j : Fin 5) => Nat.testBit 20495653 (5*i.val+j.val)) C) := by
   rintro ⟨C,hf,_,hs,rep⟩
   exact lowerAt0 C.size (by omega) (onRows C hf rep)
-end PEqualNP.Outside.L_meta_71767_alt
+end PEqualNP.Outside.L_meta_71767
 theorem PEqualNP.Outside.L_meta_71767 :
     ¬ (∃ C : PEqualNP.CircuitLowerBounds.Circuit,
       PEqualNP.MetaComplexity.FanInTwo C ∧
@@ -8869,4 +8869,4 @@ theorem PEqualNP.Outside.L_meta_71767 :
       C.size ≤ 11 ∧
       PEqualNP.Represents.Represents (fun (i j : Fin 5) =>
         Nat.testBit 20495653 (5 * i.val + j.val)) C) :=
-  PEqualNP.Outside.L_meta_71767_alt.main_lower
+  PEqualNP.Outside.L_meta_71767.main_lower
